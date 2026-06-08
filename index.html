@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spine RPG – Kinesiología | Villa Crespo, CABA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/feeling-passionate" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF6F2;
+      --beige: #F0E8DF;
+      --sand: #E2D3C4;
+      --rose: #EDD5C8;
+      --brown-light: #C4A882;
+      --brown-mid: #9E7B5E;
+      --brown-dark: #5C3D2E;
+      --text-dark: #3D2B1F;
+      --text-mid: #7A5C48;
+      --text-light: #B39888;
+      --accent: #C8926A;
+      --white: #FFFFFF;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Montserrat',sans-serif; background:var(--cream); color:var(--text-dark); overflow-x:hidden; }
+
+    .font-passion { font-family:'Feeling Passionate', cursive; }
+
+    /* --- SCROLL REVEAL --- */
+    .reveal    { opacity:0; transform:translateY(45px); transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+    .reveal-l  { opacity:0; transform:translateX(-45px); transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+    .reveal-r  { opacity:0; transform:translateX(45px);  transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+    .reveal.in, .reveal-l.in, .reveal-r.in { opacity:1; transform:none; }
+
+    /* --- NAV --- */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      padding:1rem 2.5rem;
+      display:flex; align-items:center; justify-content:space-between;
+      background:rgba(250,246,242,.93); backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--sand);
+      transition:padding .3s, box-shadow .3s;
+    }
+    nav.scrolled { padding:.65rem 2.5rem; box-shadow:0 2px 22px rgba(92,61,46,.09); }
+    .nav-brand { display:flex; align-items:center; gap:.8rem; text-decoration:none; }
+    .nav-brand img { width:42px; height:42px; border-radius:50%; object-fit:cover; border:2px solid var(--sand); background:#fff; }
+    .nav-brand-name { display:block; font-size:.78rem; font-weight:600; color:var(--text-dark); letter-spacing:.04em; }
+    .nav-brand-sub  { display:block; font-size:.58rem; font-weight:300; color:var(--text-light); letter-spacing:.1em; text-transform:uppercase; }
+    .nav-ig {
+      display:flex; align-items:center; gap:.4rem;
+      padding:.45rem 1.1rem; border-radius:30px;
+      background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+      color:#fff; text-decoration:none; font-size:.73rem; font-weight:600; letter-spacing:.05em;
+      transition:transform .2s, box-shadow .2s;
+    }
+    .nav-ig:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(220,39,67,.3); }
+    .nav-ig svg { width:13px; height:13px; fill:none; stroke:white; stroke-width:2; }
+
+    /* --- HERO --- */
+    #hero {
+      min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:8rem 2rem 5rem;
+      background:linear-gradient(155deg,#fff 0%,var(--beige) 45%,var(--rose) 100%);
+      position:relative; overflow:hidden;
+    }
+    #hero::before {
+      content:''; position:absolute; width:700px; height:700px; border-radius:50%;
+      background:radial-gradient(circle,rgba(200,146,106,.1) 0%,transparent 70%);
+      top:-150px; right:-200px; pointer-events:none;
+    }
+    .hero-inner { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:2.8rem; max-width:960px; width:100%; }
+    .hero-headline { text-align:center; }
+    .hero-headline h1 {
+      font-family:'Feeling Passionate', cursive;
+      font-size:clamp(3rem,7vw,5.5rem); font-weight:400; line-height:1.1; color:var(--text-dark);
+    }
+    .hero-headline h1 .accent { color:var(--accent); }
+    .hero-headline p { margin-top:.9rem; font-size:.85rem; font-weight:400; color:var(--text-mid); letter-spacing:.12em; text-transform:uppercase; }
+
+    /* IG card */
+    .ig-card {
+      background:#fff; border-radius:26px;
+      padding:2.4rem 2.8rem;
+      box-shadow:0 24px 64px rgba(92,61,46,.12), 0 4px 20px rgba(92,61,46,.06);
+      max-width:480px; width:100%; text-align:center;
+    }
+    .ig-card-top { display:flex; flex-direction:column; align-items:center; gap:.9rem; }
+    .ig-avatar-ring {
+      width:96px; height:96px; border-radius:50%; position:relative;
+      background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); padding:3px;
+    }
+    .ig-avatar-ring img { width:100%; height:100%; border-radius:50%; object-fit:cover; border:3px solid #fff; display:block; }
+    .ig-name-row { display:flex; align-items:center; gap:.4rem; justify-content:center; }
+    .ig-name-row h2 { font-family:'Feeling Passionate',cursive; font-size:2rem; font-weight:400; color:var(--text-dark); }
+    .badge-check { width:20px; height:20px; flex-shrink:0; }
+    .ig-handle { font-size:.8rem; color:var(--text-light); margin-top:-.3rem; }
+    .ig-stats {
+      display:flex; gap:2rem; justify-content:center;
+      padding:1.1rem 0; margin:1rem 0;
+      border-top:1px solid var(--sand); border-bottom:1px solid var(--sand);
+    }
+    .ig-stat { display:flex; flex-direction:column; align-items:center; gap:.15rem; }
+    .ig-stat-v { font-size:1.35rem; font-weight:700; color:var(--text-dark); }
+    .ig-stat-l { font-size:.6rem; text-transform:uppercase; letter-spacing:.09em; color:var(--text-light); font-weight:400; }
+    .ig-bio { font-size:.83rem; color:var(--text-mid); line-height:1.8; }
+    .ig-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; border-radius:12px; overflow:hidden; margin-top:1rem; }
+    .ig-grid img { width:100%; aspect-ratio:1; object-fit:cover; transition:transform .4s; }
+    .ig-grid img:hover { transform:scale(1.06); }
+
+    .hero-cta { display:flex; gap:.9rem; flex-wrap:wrap; justify-content:center; }
+    .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.82rem 1.9rem; border-radius:50px; text-decoration:none; font-family:'Montserrat',sans-serif; font-size:.82rem; font-weight:600; letter-spacing:.06em; transition:all .3s; }
+    .btn-solid { background:var(--accent); color:#fff; box-shadow:0 6px 24px rgba(200,146,106,.35); }
+    .btn-solid:hover { background:var(--brown-mid); transform:translateY(-2px); box-shadow:0 9px 30px rgba(200,146,106,.4); }
+    .btn-outline { background:transparent; color:var(--text-dark); border:1.5px solid var(--sand); }
+    .btn-outline:hover { background:var(--beige); transform:translateY(-2px); }
+
+    /* --- SECTIONS --- */
+    section { padding:5.5rem 2rem; }
+    .container { max-width:1100px; margin:0 auto; }
+    .sec-label { font-size:.65rem; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:.18em; margin-bottom:.5rem; }
+    .sec-title-mono { font-family:'Montserrat',sans-serif; font-size:clamp(1.6rem,3.5vw,2.4rem); font-weight:700; line-height:1.2; margin-bottom:1rem; color:var(--text-dark); }
+    .sec-title-script { font-family:'Feeling Passionate',cursive; font-size:clamp(2.2rem,4.5vw,3.4rem); font-weight:400; line-height:1.15; margin-bottom:1rem; color:var(--text-dark); }
+    .sec-text { font-size:.88rem; color:var(--text-mid); line-height:1.85; font-weight:300; max-width:560px; }
+    .decor { width:48px; height:2px; background:var(--accent); margin:1.3rem 0; }
+
+    /* --- SOBRE --- */
+    #sobre { background:#fff; }
+    .sobre-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .sobre-img-wrap { position:relative; border-radius:22px; overflow:hidden; aspect-ratio:4/5; }
+    .sobre-img-wrap img { width:100%; height:100%; object-fit:cover; }
+    .sobre-caption {
+      position:absolute; bottom:1.4rem; left:1.4rem; right:1.4rem;
+      background:rgba(255,255,255,.9); backdrop-filter:blur(8px);
+      border-radius:10px; padding:.75rem 1rem;
+      font-size:.75rem; color:var(--text-mid); line-height:1.55;
+    }
+
+    /* --- SERVICIOS --- */
+    #servicios { background:linear-gradient(180deg,var(--cream) 0%,var(--beige) 100%); }
+    .sec-center { text-align:center; margin-bottom:3.5rem; }
+    .sec-center .sec-text { margin:0 auto; }
+    .serv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+    .serv-card {
+      background:#fff; border-radius:20px; padding:2.1rem;
+      border:1px solid var(--sand); box-shadow:0 4px 24px rgba(92,61,46,.06);
+      transition:transform .3s, box-shadow .3s;
+    }
+    .serv-card:hover { transform:translateY(-5px); box-shadow:0 14px 42px rgba(92,61,46,.12); }
+    .serv-icon { font-size:1.7rem; margin-bottom:1rem; }
+    .serv-img-wrap {
+      width:100%; aspect-ratio:1/1; border-radius:14px;
+      background:var(--beige); margin-bottom:1.4rem;
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+    .serv-img { width:65%; height:65%; object-fit:contain; display:block; }
+    .serv-card h3 { font-family:'Feeling Passionate',cursive; font-size:1.8rem; font-weight:400; margin-bottom:.5rem; color:var(--text-dark); }
+    .serv-card p { font-size:.83rem; color:var(--text-mid); line-height:1.75; font-weight:300; }
+    .serv-tag { display:inline-block; margin-top:.9rem; padding:.22rem .75rem; border-radius:30px; background:var(--beige); color:var(--accent); font-size:.65rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; }
+
+    /* --- GALERÍA --- */
+    #galeria { background:#fff; }
+    .gal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; margin-top:3rem; }
+    .gal-item { border-radius:16px; overflow:hidden; position:relative; aspect-ratio:1; cursor:pointer; }
+    .gal-item img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .gal-item:hover img { transform:scale(1.06); }
+    .gal-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(0deg,rgba(61,43,31,.72) 0%,transparent 55%);
+      opacity:0; transition:opacity .3s;
+      display:flex; align-items:flex-end; padding:1.1rem;
+    }
+    .gal-item:hover .gal-overlay { opacity:1; }
+    .gal-overlay p { color:#fff; font-size:.77rem; line-height:1.5; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+
+    /* --- VIDEO --- */
+    #video-section { background:linear-gradient(155deg,var(--rose) 0%,var(--beige) 100%); }
+    .video-inner { display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center; }
+    .video-text {}
+    .video-wrap {
+      border-radius:22px; overflow:hidden;
+      box-shadow:0 22px 64px rgba(92,61,46,.15);
+      aspect-ratio:9/16;
+      background:#000;
+      max-width:320px;
+      margin:0 auto;
+    }
+    .video-wrap video {
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+
+    /* --- RESEÑAS GOOGLE --- */
+    #resenas { background:#fff; }
+    .resenas-header { text-align:center; margin-bottom:3rem; }
+    .google-badge {
+      display:inline-flex; align-items:center; gap:.5rem;
+      background:#fff; border:1px solid #e2e2e2; border-radius:30px;
+      padding:.4rem 1rem; margin-bottom:1.5rem;
+      box-shadow:0 2px 8px rgba(0,0,0,.08);
+    }
+    .google-badge svg { width:18px; height:18px; }
+    .google-badge span { font-size:.75rem; font-weight:600; color:#3c3c3c; }
+    .rating-summary { display:flex; align-items:center; gap:.8rem; justify-content:center; margin-bottom:.5rem; }
+    .rating-score { font-family:'Montserrat',sans-serif; font-size:2.5rem; font-weight:700; color:var(--text-dark); }
+    .rating-stars { color:#FBBC04; font-size:1.3rem; letter-spacing:.05em; }
+    .rating-count { font-size:.8rem; color:var(--text-light); }
+    .resenas-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+    .resena-card {
+      background:var(--cream); border-radius:18px; padding:1.8rem;
+      border:1px solid var(--sand);
+      transition:transform .3s, box-shadow .3s;
+    }
+    .resena-card:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(92,61,46,.1); }
+    .resena-top { display:flex; align-items:center; gap:.8rem; margin-bottom:1rem; }
+    .resena-avatar {
+      width:40px; height:40px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:.95rem; font-weight:700; color:#fff; flex-shrink:0;
+    }
+    .resena-info h4 { font-size:.88rem; font-weight:600; color:var(--text-dark); }
+    .resena-stars { color:#FBBC04; font-size:.85rem; letter-spacing:.05em; }
+    .resena-text { font-size:.83rem; color:var(--text-mid); line-height:1.75; font-style:italic; }
+    .resena-source { display:flex; align-items:center; gap:.3rem; margin-top:.9rem; font-size:.7rem; color:var(--text-light); }
+    .resena-source svg { width:12px; height:12px; }
+
+    /* --- UBICACIÓN --- */
+    #ubicacion { background:var(--cream); }
+    .ubic-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:4.5rem; align-items:center; }
+    .ubic-details { display:flex; flex-direction:column; gap:1.4rem; }
+    .ubic-item { display:flex; gap:.9rem; align-items:flex-start; }
+    .ubic-ico { width:44px; height:44px; border-radius:11px; background:var(--beige); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.2rem; }
+    .ubic-txt h4 { font-size:.7rem; text-transform:uppercase; letter-spacing:.09em; color:var(--text-light); font-weight:600; margin-bottom:.18rem; }
+    .ubic-txt p { font-size:.9rem; color:var(--text-dark); font-weight:400; line-height:1.6; }
+    .map-box { border-radius:20px; overflow:hidden; height:380px; box-shadow:0 10px 40px rgba(92,61,46,.1); }
+    .map-box iframe { width:100%; height:100%; border:none; display:block; }
+    .ubic-btns { display:flex; gap:.8rem; flex-wrap:wrap; margin-top:.5rem; }
+
+    /* --- FOOTER --- */
+    footer { background:var(--text-dark); color:var(--rose); padding:3.5rem 2rem 2.5rem; text-align:center; }
+    .foot-brand { display:flex; align-items:center; justify-content:center; gap:.8rem; margin-bottom:1rem; }
+    .foot-brand img { width:38px; height:38px; border-radius:50%; opacity:.75; background:#fff; }
+    .foot-name { font-family:'Feeling Passionate',cursive; font-size:1.6rem; color:var(--rose); font-weight:400; }
+    .foot-links { display:flex; justify-content:center; gap:1.5rem; margin:1.3rem 0; }
+    .foot-links a { color:var(--text-light); text-decoration:none; font-size:.75rem; font-weight:400; transition:color .2s; }
+    .foot-links a:hover { color:var(--rose); }
+    footer p { font-size:.75rem; color:var(--text-light); }
+    .foot-copy { margin-top:.7rem; font-size:.67rem; opacity:.4; }
+
+    /* --- FLOATING BTNS --- */
+    .fab-group { position:fixed; bottom:2rem; right:1.8rem; display:flex; flex-direction:column; gap:.7rem; z-index:300; }
+    .fab {
+      width:54px; height:54px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      text-decoration:none; box-shadow:0 4px 18px rgba(0,0,0,.2);
+      transition:transform .2s, box-shadow .2s;
+    }
+    .fab:hover { transform:scale(1.12); box-shadow:0 6px 24px rgba(0,0,0,.25); }
+    .fab-wsp { background:#25D366; }
+    .fab-ig  { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+    .fab svg { width:26px; height:26px; fill:#fff; }
+
+    /* --- RESPONSIVE --- */
+    @media(max-width:900px) {
+      .sobre-grid, .ubic-grid, .video-inner { grid-template-columns:1fr; gap:2.5rem; }
+      .serv-grid, .gal-grid, .resenas-grid { grid-template-columns:1fr; }
+      .video-inner .video-text { order:1; }
+      .video-inner .video-wrap  { order:2; }
+    }
+    @media(max-width:600px) {
+      nav { padding:.8rem 1.1rem; }
+      .ig-card { padding:1.4rem 1.2rem; }
+      .ig-stats { gap:1rem; }
+      .fab-group { bottom:1.2rem; right:1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-brand">
+    <img src="assets/spine/logo-white.jpg" alt="Spine Health">
+    <div>
+      <span class="nav-brand-name">Spine Health</span>
+      <span class="nav-brand-sub">Kinesiología · Villa Crespo</span>
+    </div>
+  </a>
+  <a href="https://www.instagram.com/spine.rpg/" target="_blank" class="nav-ig">
+    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    @spine.rpg
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+
+    <div class="hero-headline reveal">
+      <h1>Tu cuerpo merece<br><span class="accent">equilibrio y salud</span></h1>
+      <p>Kinesiología · RPG · Terapia Manual · Punción Seca</p>
+    </div>
+
+    <div class="ig-card reveal" style="transition-delay:.15s">
+      <div class="ig-card-top">
+        <div class="ig-avatar-ring">
+          <img src="assets/spine/profile.jpg" alt="Spine RPG">
+        </div>
+        <div>
+          <div class="ig-name-row">
+            <h2><span style="font-family:'Feeling Passionate',cursive">Spine</span> <span style="font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;vertical-align:middle">RPG</span></h2>
+            <svg class="badge-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0095F6"/><path d="M8 12l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <p class="ig-handle">@spine.rpg</p>
+        </div>
+      </div>
+      <div class="ig-stats">
+        <div class="ig-stat"><span class="ig-stat-v">98</span><span class="ig-stat-l">Publicaciones</span></div>
+        <div class="ig-stat"><span class="ig-stat-v">31,8K</span><span class="ig-stat-l">Seguidores</span></div>
+        <div class="ig-stat"><span class="ig-stat-v">1.065</span><span class="ig-stat-l">Seguidos</span></div>
+      </div>
+      <p class="ig-bio">✨ SALUD · POSTURA · CONCIENCIA ✨<br>🎓 RPG · TERAPIA MANUAL · PUNCIÓN SECA<br>Tratamiento personalizado 1:1<br>📍 Villa Crespo – CABA</p>
+      <div class="ig-grid">
+        <img src="assets/spine/terapia.jpg" alt="Terapia Manual">
+        <img src="assets/spine/ejercicio.png" alt="Ejercicio Postural">
+        <img src="assets/spine/dolor.png" alt="Tratamiento">
+      </div>
+    </div>
+
+    <div class="hero-cta reveal" style="transition-delay:.3s">
+      <a href="https://wa.me/5491171578808?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20por%20sesion%20de%20RPG%20y%20disponibilidad%20de%20turnos." target="_blank" class="btn btn-solid">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Reservar turno
+      </a>
+      <a href="#servicios" class="btn btn-outline">Ver servicios ↓</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOBRE EL MÉTODO -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-img-wrap reveal-l">
+        <img src="assets/spine/souchard.jpg" alt="Certificado RPG Método Souchard">
+        <div class="sobre-caption">🤍 Con Philippe Souchard, creador del Método Souchard – RPG. Ese día cambió mi forma de trabajar con cada paciente.</div>
+      </div>
+      <div class="reveal-r">
+        <p class="sec-label">Sobre el método</p>
+        <h2 class="sec-title-script">RPG — Método Souchard</h2>
+        <div class="decor"></div>
+        <p class="sec-text">El <strong>RPG (Reeducación Postural Global)</strong>, creado por Philippe Souchard, es un método de kinesiología que trabaja el cuerpo de forma global. No trata solo el síntoma — busca la causa real detrás del dolor.</p>
+        <br>
+        <p class="sec-text">A través de posturas activas y respiración consciente, liberamos tensiones musculares profundas, recuperamos la movilidad y corregimos la postura desde adentro hacia afuera.</p>
+        <br>
+        <p class="sec-text">Cada sesión es personalizada, 1:1. Tu historia, tu cuerpo, tu tratamiento.</p>
+        <br>
+        <a href="https://wa.me/5491171578808?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20por%20sesion%20de%20RPG%20y%20disponibilidad%20de%20turnos." target="_blank" class="btn btn-solid" style="margin-top:.5rem">Consultá por RPG →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <div class="sec-center reveal">
+      <p class="sec-label">Tratamientos</p>
+      <h2 class="sec-title-mono">¿Qué hacemos en el consultorio?</h2>
+      <p class="sec-text">Cada tratamiento está diseñado para encontrar y trabajar sobre el origen real de tu problema.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card reveal">
+        <div class="serv-img-wrap"><img src="assets/spine/icon-rpg.png" alt="RPG" class="serv-img"></div>
+        <h3>RPG</h3>
+        <p>Reeducación Postural Global — Método Souchard. Posturas activas y respiración consciente para liberar tensiones, mejorar la postura y aliviar el dolor crónico desde la raíz.</p>
+        <span class="serv-tag">Postural · Crónico</span>
+      </div>
+      <div class="serv-card reveal" style="transition-delay:.15s">
+        <div class="serv-img-wrap"><img src="assets/spine/icon-terapia.png" alt="Terapia Manual" class="serv-img"></div>
+        <h3>Terapia Manual</h3>
+        <p>Técnicas manuales para trabajar articulaciones, músculos y fascias con precisión. Abordaje directo sobre la estructura para recuperar función y movimiento.</p>
+        <span class="serv-tag">Manual · Articular</span>
+      </div>
+      <div class="serv-card reveal" style="transition-delay:.3s">
+        <div class="serv-img-wrap"><img src="assets/spine/icon-puncion.png" alt="Punción Seca" class="serv-img"></div>
+        <h3>Punción Seca</h3>
+        <p>Técnica con agujas para tratar puntos gatillo miofasciales. Altamente eficaz en dolores musculares localizados y contracturas que no ceden con otros tratamientos.</p>
+        <span class="serv-tag">Aguja · Miofascial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <p class="sec-label">Instagram · @spine.rpg</p>
+      <h2 class="sec-title-script">Momentos del consultorio</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item reveal">
+        <img src="assets/spine/terapia.jpg" alt="Terapia Manual Spine">
+        <div class="gal-overlay"><p>🤲 Terapia Manual — trabajo preciso sobre el cuerpo para liberar tensión y recuperar el movimiento.</p></div>
+      </div>
+      <div class="gal-item reveal" style="transition-delay:.15s">
+        <img src="assets/spine/ejercicio.png" alt="Ejercicio Postural RPG">
+        <div class="gal-overlay"><p>🌿 RPG — posturas activas y conciencia corporal para una postura que dura en el tiempo.</p></div>
+      </div>
+      <div class="gal-item reveal" style="transition-delay:.3s">
+        <img src="assets/spine/galeria-rpg.png" alt="Sesión RPG en el consultorio">
+        <div class="gal-overlay"><p>🌿 RPG en acción — trabajo consciente, personalizado, en un espacio cálido.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video-section">
+  <div class="container">
+    <div class="video-inner">
+      <div class="video-text reveal-l">
+        <p class="sec-label">En acción</p>
+        <h2 class="sec-title-mono">Así es una sesión de RPG</h2>
+        <div class="decor"></div>
+        <p class="sec-text">Mirá cómo trabajamos en el consultorio — un espacio cálido, profesional y completamente enfocado en vos.</p>
+        <br>
+        <p class="sec-text">Cada sesión es única. Escuchamos tu cuerpo, identificamos las tensiones y trabajamos de forma global para que el cambio sea real y duradero.</p>
+        <br>
+        <a href="https://wa.me/5491171578808?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20por%20sesion%20de%20RPG%20y%20disponibilidad%20de%20turnos." target="_blank" class="btn btn-solid">Quiero mi turno →</a>
+      </div>
+      <div class="video-wrap reveal-r">
+        <video autoplay muted loop playsinline>
+          <source src="assets/spine/rpg-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS GOOGLE -->
+<section id="resenas">
+  <div class="container">
+    <div class="resenas-header reveal">
+      <div class="google-badge">
+        <!-- Google G logo -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        <span>Reseñas de Google</span>
+      </div>
+      <div class="rating-summary">
+        <span class="rating-score">4.8</span>
+        <div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-count">Valoraciones verificadas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resenas-grid">
+      <div class="resena-card reveal">
+        <div class="resena-top">
+          <div class="resena-avatar" style="background:linear-gradient(135deg,#C8926A,#9E7B5E)">K</div>
+          <div class="resena-info">
+            <h4>Karina</h4>
+            <div class="resena-stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="resena-text">"Excelente!! Mirna es muy genia, tanto en su especialidad como también en lo personal. Mi hija está cada día mejor desde que inició el tratamiento. Se siente acompañada, contenida y muy cómoda! Y el consultorio es hermoso!"</p>
+        <div class="resena-source">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#B39888"/></svg>
+          Reseña en Google Maps
+        </div>
+      </div>
+
+      <div class="resena-card reveal" style="transition-delay:.15s">
+        <div class="resena-top">
+          <div class="resena-avatar" style="background:linear-gradient(135deg,#B39888,#7A5C48)">R</div>
+          <div class="resena-info">
+            <h4>Rosana</h4>
+            <div class="resena-stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="resena-text">"Excelente profesional, experta e idónea, atenta, empática, actualizada. Analiza y aplica distintas alternativas para el tratamiento. Ambiente impecable y cálido."</p>
+        <div class="resena-source">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#B39888"/></svg>
+          Reseña en Google Maps
+        </div>
+      </div>
+
+      <div class="resena-card reveal" style="transition-delay:.3s">
+        <div class="resena-top">
+          <div class="resena-avatar" style="background:linear-gradient(135deg,#E2D3C4,#C4A882)">M</div>
+          <div class="resena-info">
+            <h4>Mirta</h4>
+            <div class="resena-stars">★★★★★</div>
+          </div>
+        </div>
+        <p class="resena-text">"Hace unos años conocí a Mirna, excelente profesional. Me quebré la muñeca y con ella hice la rehabilitación. Quedó como si no hubiese pasado nada. Su paciencia y profesionalidad son impecables. La super recomiendo."</p>
+        <div class="resena-source">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#B39888"/></svg>
+          Reseña en Google Maps
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <div class="container">
+    <div class="ubic-grid">
+      <div class="ubic-details reveal-l">
+        <div>
+          <p class="sec-label">Dónde encontrarnos</p>
+          <h2 class="sec-title-mono" style="font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:600">Villa Crespo, CABA</h2>
+          <div class="decor"></div>
+        </div>
+        <div class="ubic-item">
+          <div class="ubic-ico">📍</div>
+          <div class="ubic-txt">
+            <h4>Dirección</h4>
+            <p>Cnel. Apolinario Figueroa 675<br>Ciudad Autónoma de Buenos Aires</p>
+          </div>
+        </div>
+        <div class="ubic-item">
+          <div class="ubic-ico">🕐</div>
+          <div class="ubic-txt">
+            <h4>Turnos</h4>
+            <p>Lunes a viernes<br>Coordiná por Instagram o WhatsApp</p>
+          </div>
+        </div>
+        <div class="ubic-item">
+          <div class="ubic-ico">💬</div>
+          <div class="ubic-txt">
+            <h4>Contacto</h4>
+            <p>Mensaje directo por Instagram<br>o por WhatsApp</p>
+          </div>
+        </div>
+        <div class="ubic-btns">
+          <a href="https://wa.me/5491171578808?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20por%20sesion%20de%20RPG%20y%20disponibilidad%20de%20turnos." target="_blank" class="btn btn-solid">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://www.instagram.com/spine.rpg/" target="_blank" class="btn btn-outline">Instagram →</a>
+        </div>
+      </div>
+
+      <div class="map-box reveal-r">
+        <iframe
+          src="https://maps.google.com/maps?q=Cnel.+Apolinario+Figueroa+675,+Buenos+Aires,+Argentina&z=16&output=embed"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">
+    <img src="assets/spine/logo-white.jpg" alt="Spine Health">
+    <span class="foot-name">Spine Health</span>
+  </div>
+  <div class="foot-links">
+    <a href="https://www.instagram.com/spine.rpg/" target="_blank">Instagram</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#ubicacion">Ubicación</a>
+  </div>
+  <p>📍 Cnel. Apolinario Figueroa 675, CABA · @spine.rpg</p>
+  <p class="foot-copy">© 2025 Spine RPG · Todos los derechos reservados</p>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab-group">
+  <a href="https://www.instagram.com/spine.rpg/" target="_blank" class="fab fab-ig" title="Instagram @spine.rpg">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+  </a>
+  <a href="https://wa.me/5491171578808?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20por%20sesion%20de%20RPG%20y%20disponibilidad%20de%20turnos." target="_blank" class="fab fab-wsp" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<script>
+// Navbar scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50));
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
